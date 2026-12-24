@@ -7,7 +7,8 @@ function ScrollToTop() {
   const pathname = usePathname();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // a link such as /#contact picks its own place on the page
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, [pathname]);
 
   return null;

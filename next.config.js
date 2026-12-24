@@ -3,6 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
+  transpilePackages: ["three"],
 
   images: {
     remotePatterns: [
@@ -36,15 +37,8 @@ const nextConfig = {
           },
         ],
       },
-      {
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
+      // No rule for /_next/static: Next.js already caches it for a year in production,
+      // and doing so in development makes browsers run old code after a change.
     ];
   },
 };

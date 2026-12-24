@@ -7,6 +7,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // home page palette; the values live in src/home/home.css
+        bone: 'rgb(251 248 243 / <alpha-value>)',
+        sand: 'var(--sand)',
+        'clay-soft': 'var(--clay-soft)',
+        clay: 'var(--clay)',
+        walnut: 'var(--walnut)',
+        'walnut-deep': 'var(--walnut-deep)',
+        ink: 'rgb(51 39 31 / <alpha-value>)',
+        soft: 'var(--soft)',
         amber: {
           700: '#b45309',
           800: '#92400e',
@@ -19,6 +28,9 @@ module.exports = {
           800: '#292524',
           900: '#1c1917',
         },
+      },
+      fontFamily: {
+        display: ['var(--font-display)', 'Georgia', 'serif'],
       },
       backdropBlur: {
         md: '12px',
@@ -39,5 +51,13 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // live: the 3D scroll story is running; still: the static version is shown
+    // tall: phones and upright tablets, where text sits below the room
+    ({ addVariant }) => {
+      addVariant('tall', '@media (max-width: 767px), (max-aspect-ratio: 1/1)');
+      addVariant('live', '[data-mode="live"] &');
+      addVariant('still', '[data-mode="static"] &');
+    },
+  ],
 }

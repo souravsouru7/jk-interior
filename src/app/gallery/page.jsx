@@ -1,12 +1,12 @@
 import Gallery from "../../components/Gallery";
+import { pageMeta } from "../../lib/pageMeta";
 
-export const metadata = {
-  title: "Gallery",
-  description: "Browse the JK Interiors gallery of residential and commercial interior design work.",
-  alternates: {
-    canonical: "/gallery",
-  },
-};
+export const metadata = pageMeta({
+  title: "Interior Design Gallery: Homes, Kitchens, Offices | JK Interiors",
+  description:
+    "Browse design directions by room type: living rooms, bedrooms, modular kitchens, offices, wardrobes and styling that JK Interiors can adapt to your space.",
+  path: "/gallery",
+});
 
 export default function GalleryPage() {
   return <Gallery />;

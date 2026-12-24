@@ -11,25 +11,36 @@ import {
   Phone,
   Send,
 } from "lucide-react";
+import { leadLink, openWhatsApp } from "../lib/leadWhatsapp";
+import { sendLead } from "../lib/sendLead";
+import { COMPANY, MAP_EMBED, MAP_LINK, PHONE } from "../lib/company";
+import { primary, textLink } from "../home/ui";
+import WhatsAppSent from "./WhatsAppSent";
 
 const contactItems = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+91 9063096060",
-    href: "tel:+919063096060",
+    value: PHONE.label,
+    href: `tel:${PHONE.tel}`,
   },
+  ...COMPANY.phones.slice(1).map((phone, i) => ({
+    icon: Phone,
+    label: `Phone ${i + 2}`,
+    value: phone.label,
+    href: `tel:${phone.tel}`,
+  })),
   {
     icon: MessageCircle,
     label: "WhatsApp",
     value: "Message the studio",
-    href: "https://wa.me/919063096060",
+    href: `https://wa.me/${PHONE.digits}`,
   },
   {
     icon: Mail,
     label: "Email",
-    value: "Info.thejkinteriors@gmail.com",
-    href: "mailto:Info.thejkinteriors@gmail.com",
+    value: COMPANY.email,
+    href: `mailto:${COMPANY.email}`,
   },
   {
     icon: Clock,
@@ -50,7 +61,7 @@ const projectTypes = [
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null);
+  const [sent, setSent] = useState(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -67,24 +78,16 @@ const Contact = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    const lead = { ...formData, source: "Contact page" };
+    const url = leadLink(lead);
+    const opened = openWhatsApp(url);
     setIsSubmitting(true);
-    setSubmitStatus(null);
+    setSent(null);
 
+    let saved = false;
     try {
-      await fetch(
-        "https://script.google.com/macros/s/AKfycbxOJCo_lPq6CgduorqQQW2t66KdiI1_hbNJkst2rbOgggdrjmz62VEwnTl5yTYwyKsZ/exec",
-        {
-          method: "POST",
-          mode: "no-cors",
-          cache: "no-cache",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      );
-
-      setSubmitStatus("success");
+      await sendLead(lead);
+      saved = true;
       setFormData({
         name: "",
         email: "",
@@ -94,22 +97,22 @@ const Contact = () => {
         message: "",
       });
     } catch (error) {
-      console.error("Error submitting the form:", error);
-      setSubmitStatus("error");
-    } finally {
-      setIsSubmitting(false);
+      // The message can still go through on WhatsApp, so keep what was typed.
+      console.error("Lead not saved:", error);
     }
+    setSent({ opened, saved, url });
+    setIsSubmitting(false);
   };
 
   return (
-    <main className="bg-[#ECECEC] text-neutral-950">
-      <section className="relative min-h-[82vh] overflow-hidden pt-28 text-white">
+    <main className="bg-bone text-ink">
+      <section className="relative min-h-[82vh] overflow-hidden pt-28 text-bone">
         <img
           src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=2200"
           alt="Interior design consultation room"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.76),rgba(0,0,0,0.4)_50%,rgba(0,0,0,0.12)),linear-gradient(180deg,rgba(0,0,0,0.3),rgba(0,0,0,0.2))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(51,39,31,0.76),rgba(51,39,31,0.4)_50%,rgba(51,39,31,0.12)),linear-gradient(180deg,rgba(51,39,31,0.3),rgba(51,39,31,0.2))]" />
 
         <div className="relative z-10 mx-auto flex min-h-[calc(82vh-7rem)] max-w-7xl flex-col justify-end px-5 pb-16 sm:px-6 lg:pb-20">
           <motion.div
@@ -118,13 +121,13 @@ const Contact = () => {
             transition={{ duration: 0.75, ease: "easeOut" }}
             className="max-w-5xl"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.36em] text-[#d8b99c]">
+            <p className="text-[17px] font-medium text-clay-soft">
               Contact JK Interiors
             </p>
-            <h1 className="mt-5 max-w-[11ch] text-[clamp(4rem,10vw,9.2rem)] font-semibold leading-[0.86] tracking-tight">
+            <h1 className="mt-5 max-w-[11ch] type-hero font-display">
               Let us begin with your space.
             </h1>
-            <p className="mt-8 max-w-2xl text-lg leading-8 text-white/76">
+            <p className="mt-8 max-w-2xl text-lg leading-8 text-bone/85">
               Tell us what you want to create. We will help you define the design direction,
               scope, timeline, and next step.
             </p>
@@ -140,27 +143,27 @@ const Contact = () => {
           transition={{ duration: 0.65, ease: "easeOut" }}
           className="lg:sticky lg:top-28 lg:self-start"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.34em] text-[#8a6a50]">
+          <p className="text-[17px] font-medium text-walnut">
             Studio Desk
           </p>
-          <h2 className="mt-5 max-w-[10ch] text-[clamp(3rem,7vw,6rem)] font-semibold leading-[0.9] tracking-tight">
+          <h2 className="mt-5 max-w-[10ch] type-title font-display">
             Share the brief.
           </h2>
-          <p className="mt-7 max-w-md text-base leading-8 text-neutral-600">
+          <p className="mt-7 max-w-md text-[17px] leading-[1.6] text-soft">
             A good consultation starts with context: the site, rooms involved, budget comfort,
             timeline, and the feeling you want the finished space to carry.
           </p>
 
-          <div className="mt-10 grid gap-px overflow-hidden border border-neutral-300 bg-neutral-300">
+          <div className="mt-10 grid gap-px overflow-hidden border border-clay-soft bg-clay-soft">
             {contactItems.map((item) => {
               const content = (
-                <div className="flex items-start gap-4 bg-white p-5 transition-colors hover:bg-[#F7F5F2]">
-                  <item.icon className="mt-1 h-5 w-5 flex-shrink-0 text-[#8a6a50]" />
+                <div className="flex items-start gap-4 bg-bone p-5 transition-colors hover:bg-sand">
+                  <item.icon className="mt-1 h-5 w-5 flex-shrink-0 text-walnut" />
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-500">
+                    <p className="text-[17px] font-medium text-soft">
                       {item.label}
                     </p>
-                    <p className="mt-2 break-words text-base font-medium text-neutral-950">
+                    <p className="mt-2 break-words text-[17px] font-medium text-ink">
                       {item.value}
                     </p>
                   </div>
@@ -184,34 +187,23 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.65, delay: 0.08, ease: "easeOut" }}
-          className="bg-white p-5 shadow-[0_24px_80px_rgba(0,0,0,0.08)] sm:p-8 lg:p-10"
+          className="bg-sand p-5 shadow-[0_24px_80px_rgba(51,39,31,0.08)] sm:p-8 lg:p-10"
         >
-          <div className="mb-8 flex items-end justify-between gap-6 border-b border-neutral-200 pb-6">
+          <div className="mb-8 flex items-end justify-between gap-6 border-b border-clay-soft pb-6">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8a6a50]">
+              <p className="text-[17px] font-medium text-walnut">
                 Project Inquiry
               </p>
-              <h3 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+              <h3 className="mt-3 text-3xl sm:text-4xl font-display">
                 Consultation request
               </h3>
             </div>
-            <Send className="hidden h-7 w-7 text-[#8a6a50] sm:block" />
+            <Send className="hidden h-7 w-7 text-walnut sm:block" />
           </div>
-
-          {submitStatus === "success" && (
-            <div className="mb-6 border border-green-200 bg-green-50 p-4 text-sm text-green-700">
-              Thank you. Your inquiry has been sent, and we will get back to you soon.
-            </div>
-          )}
-          {submitStatus === "error" && (
-            <div className="mb-6 border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-              Something went wrong while sending. Please call or WhatsApp us directly.
-            </div>
-          )}
 
           <div className="grid gap-5 sm:grid-cols-2">
             <label>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
+              <span className="text-[17px] font-medium text-soft">
                 Name
               </span>
               <input
@@ -219,27 +211,29 @@ const Contact = () => {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="mt-3 w-full border border-neutral-300 bg-[#F7F5F2] px-4 py-4 outline-none transition-colors focus:border-[#b08968]"
+                className="mt-3 w-full border border-clay bg-bone px-4 py-4 outline-none transition-colors focus:border-walnut"
               />
             </label>
 
             <label>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
+              <span className="text-[17px] font-medium text-soft">
                 Phone
               </span>
               <input
                 name="phone"
+                pattern="[^0-9]*([0-9][^0-9]*){10,15}"
+                title="Enter a 10-digit number."
                 type="tel"
                 value={formData.phone}
                 onChange={handleChange}
                 required
-                className="mt-3 w-full border border-neutral-300 bg-[#F7F5F2] px-4 py-4 outline-none transition-colors focus:border-[#b08968]"
+                className="mt-3 w-full border border-clay bg-bone px-4 py-4 outline-none transition-colors focus:border-walnut"
               />
             </label>
           </div>
 
           <label className="mt-5 block">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
+            <span className="text-[17px] font-medium text-soft">
               Email
             </span>
             <input
@@ -248,20 +242,20 @@ const Contact = () => {
               value={formData.email}
               onChange={handleChange}
               required
-              className="mt-3 w-full border border-neutral-300 bg-[#F7F5F2] px-4 py-4 outline-none transition-colors focus:border-[#b08968]"
+              className="mt-3 w-full border border-clay bg-bone px-4 py-4 outline-none transition-colors focus:border-walnut"
             />
           </label>
 
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <label>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
+              <span className="text-[17px] font-medium text-soft">
                 Project Type
               </span>
               <select
                 name="projectType"
                 value={formData.projectType}
                 onChange={handleChange}
-                className="mt-3 w-full border border-neutral-300 bg-[#F7F5F2] px-4 py-4 outline-none transition-colors focus:border-[#b08968]"
+                className="mt-3 w-full border border-clay bg-bone px-4 py-4 outline-none transition-colors focus:border-walnut"
               >
                 {projectTypes.map((type) => (
                   <option key={type}>{type}</option>
@@ -270,7 +264,7 @@ const Contact = () => {
             </label>
 
             <label>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
+              <span className="text-[17px] font-medium text-soft">
                 Budget Range
               </span>
               <input
@@ -278,13 +272,13 @@ const Contact = () => {
                 value={formData.budget}
                 onChange={handleChange}
                 placeholder="Optional"
-                className="mt-3 w-full border border-neutral-300 bg-[#F7F5F2] px-4 py-4 outline-none transition-colors focus:border-[#b08968]"
+                className="mt-3 w-full border border-clay bg-bone px-4 py-4 outline-none transition-colors focus:border-walnut"
               />
             </label>
           </div>
 
           <label className="mt-5 block">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
+            <span className="text-[17px] font-medium text-soft">
               Project Notes
             </span>
             <textarea
@@ -293,40 +287,44 @@ const Contact = () => {
               onChange={handleChange}
               rows={7}
               placeholder="Tell us about the rooms, location, timeline, and what you want the space to feel like."
-              className="mt-3 w-full resize-none border border-neutral-300 bg-[#F7F5F2] px-4 py-4 outline-none transition-colors focus:border-[#b08968]"
+              className="mt-3 w-full resize-none border border-clay bg-bone px-4 py-4 outline-none transition-colors focus:border-walnut"
             />
           </label>
+
+          {sent && <WhatsAppSent sent={sent} className="mt-5" />}
 
           <motion.button
             whileTap={{ scale: 0.99 }}
             type="submit"
             disabled={isSubmitting}
-            className="mt-6 flex w-full items-center justify-between bg-neutral-950 px-5 py-4 text-left text-sm font-semibold uppercase tracking-[0.24em] text-white transition-colors hover:bg-[#8a6a50] disabled:cursor-not-allowed disabled:opacity-55"
+            className={`${primary} mt-6 w-full gap-3 disabled:cursor-not-allowed disabled:opacity-60`}
           >
-            {isSubmitting ? "Sending" : "Send Inquiry"}
+            {isSubmitting ? "Sending" : "Send on WhatsApp"}
             <ArrowUpRight className="h-5 w-5" />
           </motion.button>
         </motion.form>
       </section>
 
-      <section className="bg-neutral-950 text-white">
+      <section className="bg-sand text-ink">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-28">
           <div>
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.34em] text-[#b08968]">
+            <p className="flex items-center gap-2 text-[17px] font-medium text-walnut">
               <MapPin className="h-4 w-4" /> Location
             </p>
-            <h2 className="mt-5 max-w-[11ch] text-[clamp(2.8rem,6vw,5.6rem)] font-semibold leading-[0.92] tracking-tight">
+            <h2 className="mt-5 max-w-[11ch] type-title font-display">
               Visit or call the studio.
             </h2>
-            <p className="mt-7 max-w-md text-base leading-7 text-white/62">
-              Spellbound Coworking and Office Spaces, HT Road, Osmania University Teachers Colony,
-              Sainikpuri, Secunderabad, Telangana.
+            <p className="mt-7 max-w-md text-[17px] leading-[1.6] text-soft">
+              {COMPANY.address}
             </p>
+            <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className={`${textLink} mt-3 inline-block py-2 text-[17px] font-medium`}>
+              Get directions
+            </a>
           </div>
 
-          <div className="min-h-[360px] overflow-hidden bg-white/8">
+          <div className="min-h-[360px] overflow-hidden bg-clay-soft">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.0647949544897!2d78.5492!3d17.4837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9b6b5a123ad5%3A0xe30d373d2ac9e82!2sSpellbound%20Coworking%20and%20Office%20Spaces!5e0!3m2!1sen!2sin!4v1650000000000!5m2!1sen!2sin"
+              src={MAP_EMBED}
               width="100%"
               height="100%"
               style={{ border: 0, minHeight: 360 }}

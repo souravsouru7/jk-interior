@@ -18,10 +18,13 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import Link from "next/link";
+import { SERVICES } from "../lib/services";
+import { primary, textLink } from "../home/ui";
 
 const services = [
   {
     id: "residential",
+    page: "residential-interior-design",
     icon: Home,
     title: "Residential Design",
     eyebrow: "Homes, apartments, villas",
@@ -33,6 +36,7 @@ const services = [
   },
   {
     id: "commercial",
+    page: "commercial-interior-design",
     icon: Building2,
     title: "Commercial Design",
     eyebrow: "Offices, retail, hospitality",
@@ -44,6 +48,7 @@ const services = [
   },
   {
     id: "modular-kitchen",
+    page: "modular-kitchens",
     icon: UtensilsCrossed,
     title: "Modular Kitchens",
     eyebrow: "Storage, surfaces, appliances",
@@ -55,6 +60,7 @@ const services = [
   },
   {
     id: "custom-furniture",
+    page: "modular-furniture-storage",
     icon: Sofa,
     title: "Customized Furniture",
     eyebrow: "Built-ins, wardrobes, seating",
@@ -113,14 +119,14 @@ const process = [
 
 const Services = () => {
   return (
-    <main className="bg-[#ECECEC] text-neutral-950">
-      <section className="relative min-h-[92vh] overflow-hidden pt-28 text-white">
+    <main className="bg-bone text-ink">
+      <section className="relative min-h-[92vh] overflow-hidden pt-28 text-bone">
         <img
           src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2200"
           alt="Premium interior living room"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.74),rgba(0,0,0,0.42)_45%,rgba(0,0,0,0.14)),linear-gradient(180deg,rgba(0,0,0,0.34),rgba(0,0,0,0.24))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(51,39,31,0.74),rgba(51,39,31,0.42)_45%,rgba(51,39,31,0.14)),linear-gradient(180deg,rgba(51,39,31,0.34),rgba(51,39,31,0.24))]" />
 
         <div className="relative z-10 mx-auto flex min-h-[calc(92vh-7rem)] max-w-7xl flex-col justify-end px-5 pb-16 sm:px-6 lg:pb-20">
           <motion.div
@@ -129,40 +135,40 @@ const Services = () => {
             transition={{ duration: 0.75, ease: "easeOut" }}
             className="max-w-5xl"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.36em] text-[#d8b99c]">
+            <p className="text-[17px] font-medium text-clay-soft">
               Interior Design Services
             </p>
-            <h1 className="mt-5 max-w-[12ch] text-[clamp(2.6rem,9vw,9.5rem)] font-semibold leading-[0.86] tracking-tight">
+            <h1 className="mt-5 max-w-[12ch] type-hero font-display">
               Design that works beautifully.
             </h1>
-            <p className="mt-8 max-w-2xl text-lg leading-8 text-white/76">
+            <p className="mt-8 max-w-2xl text-lg leading-8 text-bone/85">
               Complete interior design and execution for homes, workspaces, kitchens, furniture,
               and final styling. Quiet luxury, practical planning, and controlled delivery.
             </p>
           </motion.div>
 
-          <div className="mt-8 hidden max-w-3xl grid-cols-3 border-y border-white/18 sm:grid sm:mt-12">
+          <div className="mt-8 hidden max-w-3xl grid-cols-3 border-y border-bone/25 sm:grid sm:mt-12">
             {[
               ["01", "Plan"],
               ["02", "Design"],
               ["03", "Deliver"],
             ].map(([number, label]) => (
               <div key={label} className="py-5 pr-5">
-                <p className="text-sm font-semibold text-[#d8b99c]">{number}</p>
-                <p className="mt-2 text-sm uppercase tracking-[0.26em] text-white/70">{label}</p>
+                <p className="text-[17px] font-medium text-clay-soft">{number}</p>
+                <p className="mt-2 text-[17px] text-bone/85">{label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-b border-neutral-300 bg-[#ECECEC]">
+      <section className="border-b border-clay-soft bg-bone">
         <div className="mx-auto flex max-w-7xl gap-3 overflow-x-auto px-5 py-5 sm:px-6">
           {services.map((service) => (
             <a
               key={service.id}
               href={`#${service.id}`}
-              className="whitespace-nowrap border border-neutral-300 bg-white px-4 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-neutral-600 transition-colors hover:border-[#b08968] hover:text-[#8a6a50]"
+              className="whitespace-nowrap border border-clay bg-bone px-4 py-3 text-[17px] font-medium text-soft transition-colors hover:border-walnut hover:text-walnut"
             >
               {service.title}
             </a>
@@ -180,7 +186,7 @@ const Services = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.65, ease: "easeOut" }}
-              className={`grid overflow-hidden border border-neutral-300 bg-white lg:grid-cols-2 ${
+              className={`grid overflow-hidden border border-clay-soft bg-bone lg:grid-cols-2 ${
                 index % 2 === 1 ? "lg:[&_.service-image]:order-2" : ""
               }`}
             >
@@ -190,35 +196,40 @@ const Services = () => {
                   alt={service.title}
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.035]"
                 />
-                <div className="absolute left-5 top-5 bg-neutral-950 px-4 py-3 text-xs font-semibold uppercase tracking-[0.24em] text-white">
+                <div className="absolute left-5 top-5 bg-walnut px-4 py-3 text-[17px] font-medium text-bone">
                   {String(index + 1).padStart(2, "0")}
                 </div>
               </div>
 
               <div className="flex flex-col justify-between p-6 sm:p-9 lg:min-h-[520px] lg:p-12">
                 <div>
-                  <div className="flex h-12 w-12 items-center justify-center border border-neutral-300 bg-[#ECECEC] text-[#8a6a50]">
+                  <div className="flex h-12 w-12 items-center justify-center border border-clay bg-sand text-walnut">
                     <service.icon className="h-5 w-5" />
                   </div>
-                  <p className="mt-8 text-xs font-semibold uppercase tracking-[0.32em] text-[#8a6a50]">
+                  <p className="mt-8 text-[17px] font-medium text-walnut">
                     {service.eyebrow}
                   </p>
-                  <h2 className="mt-4 text-[clamp(2rem,5vw,5.2rem)] font-semibold leading-[0.94] tracking-tight">
+                  <h2 className="mt-4 type-title font-display">
                     {service.title}
                   </h2>
-                  <p className="mt-6 max-w-xl text-xl font-medium leading-7 text-neutral-950">
+                  <p className="mt-6 max-w-xl text-xl font-medium leading-7 text-ink">
                     {service.subtitle}
                   </p>
-                  <p className="mt-5 max-w-xl text-base leading-8 text-neutral-600">
+                  <p className="mt-5 max-w-xl text-[17px] leading-[1.6] text-soft">
                     {service.description}
                   </p>
+                  {service.page && (
+                    <Link href={`/services/${service.page}`} className={`${textLink} mt-5 inline-block py-2 text-[17px] font-medium`}>
+                      More about {service.title.toLowerCase()}
+                    </Link>
+                  )}
                 </div>
 
                 <div className="mt-10 grid gap-3 sm:grid-cols-2">
                   {service.features.map((feature) => (
-                    <div key={feature} className="flex items-center gap-3 border-t border-neutral-200 pt-4">
-                      <Check className="h-4 w-4 flex-shrink-0 text-[#8a6a50]" />
-                      <span className="text-sm font-medium text-neutral-700">{feature}</span>
+                    <div key={feature} className="flex items-center gap-3 border-t border-clay-soft pt-4">
+                      <Check className="h-4 w-4 flex-shrink-0 text-walnut" />
+                      <span className="text-[17px] font-medium text-soft">{feature}</span>
                     </div>
                   ))}
                 </div>
@@ -228,23 +239,40 @@ const Services = () => {
         </div>
       </section>
 
-      <section className="bg-neutral-950 text-white">
+      <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-6 lg:pb-32">
+        <h2 className="type-title max-w-[14ch] font-display">Each service, in detail.</h2>
+        <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((s) => (
+            <li key={s.slug} className="border-t border-clay pt-5">
+              <h3 className="text-2xl font-display">
+                <Link href={`/services/${s.slug}`} className="transition-colors hover:text-walnut">{s.name}</Link>
+              </h3>
+              <p className="mt-3 text-[17px] leading-[1.6] text-soft">{s.answer}</p>
+            </li>
+          ))}
+        </ul>
+        <Link href="/faq" className={`${textLink} mt-12 inline-block py-2 text-[17px] font-medium`}>
+          Questions about time, cost and warranty
+        </Link>
+      </section>
+
+      <section className="bg-sand text-ink">
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-6 lg:py-32">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.34em] text-[#b08968]">
+              <p className="text-[17px] font-medium text-walnut">
                 Working Method
               </p>
-              <h2 className="mt-5 max-w-[11ch] text-[clamp(2.2rem,7vw,6rem)] font-semibold leading-[0.9] tracking-tight">
+              <h2 className="mt-5 max-w-[11ch] type-title font-display">
                 From brief to handover.
               </h2>
-              <p className="mt-7 max-w-md text-base leading-7 text-white/62">
+              <p className="mt-7 max-w-md text-[17px] leading-[1.6] text-soft">
                 A polished result comes from controlled decisions. Our process keeps design,
                 budget, vendor coordination, and execution moving in one direction.
               </p>
             </div>
 
-            <div className="grid gap-px overflow-hidden bg-white/12 md:grid-cols-2">
+            <div className="grid gap-px overflow-hidden bg-clay md:grid-cols-2">
               {process.map((item, index) => (
                 <motion.div
                   key={item.title}
@@ -252,16 +280,16 @@ const Services = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
                   transition={{ duration: 0.55, delay: index * 0.08, ease: "easeOut" }}
-                  className="bg-neutral-950 p-7 sm:p-8"
+                  className="bg-sand p-7 sm:p-8"
                 >
                   <div className="flex items-center justify-between">
-                    <item.icon className="h-6 w-6 text-[#b08968]" />
-                    <span className="text-xs font-semibold uppercase tracking-[0.26em] text-white/32">
+                    <item.icon className="h-6 w-6 text-walnut" />
+                    <span className="text-[17px] font-medium text-soft">
                       0{index + 1}
                     </span>
                   </div>
-                  <h3 className="mt-12 text-2xl font-semibold tracking-tight">{item.title}</h3>
-                  <p className="mt-4 text-base leading-7 text-white/62">{item.text}</p>
+                  <h3 className="mt-12 text-2xl font-display">{item.title}</h3>
+                  <p className="mt-4 text-[17px] leading-[1.6] text-soft">{item.text}</p>
                 </motion.div>
               ))}
             </div>
@@ -269,20 +297,20 @@ const Services = () => {
         </div>
       </section>
 
-      <section className="bg-[#ECECEC]">
+      <section className="bg-bone">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:py-28">
-          <div className="grid items-end gap-10 border-y border-neutral-300 py-12 lg:grid-cols-[1fr_auto]">
+          <div className="grid items-end gap-10 border-y border-clay-soft py-12 lg:grid-cols-[1fr_auto]">
             <div>
-              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.34em] text-[#8a6a50]">
+              <p className="flex items-center gap-2 text-[17px] font-medium text-walnut">
                 <Sparkles className="h-4 w-4" /> Project Inquiry
               </p>
-              <h2 className="mt-5 max-w-3xl text-[clamp(2rem,6vw,5.8rem)] font-semibold leading-[0.92] tracking-tight">
+              <h2 className="mt-5 max-w-3xl type-title font-display">
                 Ready to discuss your interior?
               </h2>
             </div>
             <Link
               href="/contact"
-              className="inline-flex w-full items-center justify-center gap-3 bg-neutral-950 px-6 py-4 text-sm font-semibold uppercase tracking-[0.24em] text-white transition-colors hover:bg-[#8a6a50] sm:w-auto"
+              className={`${primary} w-full gap-3 sm:w-auto`}
             >
               Start Now <ArrowUpRight className="h-5 w-5" />
             </Link>
