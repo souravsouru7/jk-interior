@@ -29,14 +29,18 @@ html.lenis { scroll-behavior: auto; }
     linear-gradient(180deg, rgb(251 248 243 / 0.7) 0, rgb(251 248 243 / 0) 150px),
     linear-gradient(90deg, rgb(251 248 243 / 0.95) 0%, rgb(251 248 243 / 0.88) 26%, rgb(251 248 243 / 0.5) 44%, rgb(251 248 243 / 0.12) 58%, rgb(251 248 243 / 0) 68%);
 }
+/* with the 3D room only the text itself gets a soft backing; the room stays clear */
+.haze { display: none; }
+[data-mode="live"] .scrim { background: linear-gradient(180deg, rgb(251 248 243 / 0.82) 0, rgb(251 248 243 / 0.62) 56px, rgb(251 248 243 / 0) 118px); }
+[data-mode="live"] .haze {
+  position: absolute; inset: 0; display: block; will-change: transform, opacity;
+  background: radial-gradient(ellipse 50% 60% at 13% 52%, rgb(251 248 243 / 0.8) 0%, rgb(251 248 243 / 0.72) 38%, rgb(251 248 243 / 0.4) 66%, rgb(251 248 243 / 0.12) 86%, rgb(251 248 243 / 0) 100%);
+}
 @media (max-width: 767px), (max-aspect-ratio: 1/1) {
   [data-mode="live"] .still { background-image: url("/home/chaos-tall.webp"); }
   [data-mode="static"] .still, [data-mode="live"][data-direct] .still { background-image: url("/home/room-tall.webp"); }
-  .scrim {
-    background:
-      linear-gradient(180deg, rgb(251 248 243 / 0.88) 0, rgb(251 248 243 / 0.7) 72px, rgb(251 248 243 / 0) 170px),
-      linear-gradient(0deg, rgb(251 248 243 / 0.98) 0%, rgb(251 248 243 / 0.95) 42%, rgb(251 248 243 / 0.72) 53%, rgb(251 248 243 / 0) 68%);
-  }
+  /* starts just above the text; StoryDriver moves it to where each text begins */
+  [data-mode="live"] .haze { background: linear-gradient(180deg, rgb(251 248 243 / 0) 0, rgb(251 248 243 / 0.62) 30px, rgb(251 248 243 / 0.92) 60px, rgb(251 248 243 / 0.97) 110px); }
 }
 @media (max-width: 767px), (max-aspect-ratio: 1/1) {
   [data-mode="static"] .scrim { background: rgb(251 248 243 / 0.82); }

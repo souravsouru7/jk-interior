@@ -15,7 +15,7 @@ import { COMPANY, NUMBERS, PHONE } from "../lib/company";
 import { whatsapp } from "./world";
 
 const GENERAL = whatsapp("Hello JK Interiors, I would like to talk about my home.");
-const body = "mt-6 max-w-[27em] text-[17px] leading-[1.6] text-soft md:text-[19px]";
+const body = "mt-6 max-w-[27em] text-[17px] leading-[1.6] text-ink/90 md:text-[19px]";
 const stick = "live:sticky live:top-0 live:h-[100svh] live:overflow-hidden";
 
 export default function Home() {
@@ -50,7 +50,7 @@ export default function Home() {
 
             <div data-hero-calm data-at="0.97" className={`${pane} live:absolute live:inset-x-0 live:top-0 live:opacity-0 still:!pt-0 md:!max-w-[860px]`}>
               <h2 className="type-hero">
-                Luxury interiors, <span className="block text-walnut">executed without chaos.</span>
+                Luxury interiors, <span className="block text-walnut-deep">executed without chaos.</span>
               </h2>
               <p className={`${body} max-md:mt-4`}>Premium turnkey interiors in Hyderabad, planned with clarity and built around how you actually live.</p>
               <div className="mt-8 flex flex-wrap gap-3 max-md:mt-5">
@@ -69,7 +69,7 @@ export default function Home() {
         {/* 2. Live clock lighting */}
         <section data-story id="hours" className="live:h-[170vh]">
           <div className={`${stick} relative`}>
-            <div className={`${pane} md:!static`}>
+            <div data-text className={`${pane} md:!static`}>
               <h2 className="type-title">A home that keeps your hours.</h2>
               <p className={`${body} max-md:mt-3`}>
                 This page follows your clock: morning sun at breakfast, golden light at six, warm lamps after dark. Come back tomorrow morning.
@@ -82,7 +82,7 @@ export default function Home() {
         {/* 3. Process */}
         <section data-story id="process" tabIndex={-1} aria-label="How a JK home comes together" className="outline-none live:h-[600vh]">
           <div className={stick}>
-            <div className={`${pane} live:md:justify-between live:md:pb-16 live:md:pt-32 live:tall:!justify-end live:tall:!pb-[92px]`}>
+            <div data-text className={`${pane} live:md:justify-between live:md:pb-16 live:md:pt-32 live:tall:!justify-end live:tall:!pb-[92px]`}>
               <div className="flex items-end justify-between gap-6 still:hidden md:block">
                 <p aria-hidden="true" className="font-display text-ink">
                   <span className="block text-[17px] leading-none text-soft md:text-[22px]">Day</span>
@@ -113,7 +113,7 @@ export default function Home() {
         {/* 4. Behind the walls */}
         <section data-story id="behind-the-walls" tabIndex={-1} aria-label="Behind the walls" className="outline-none live:h-[190vh]">
           <div className={`${stick} relative`}>
-            <div className={`${pane} pointer-events-none !static [&_input]:pointer-events-auto`}>
+            <div data-text className={`${pane} pointer-events-none !static [&_input]:pointer-events-auto`}>
               <h2 className="type-title relative max-w-[9em]">What sits behind a JK wall.</h2>
               <p className={`${body} relative md:max-w-[24em] max-md:mt-3`}>
                 <span className="still:hidden">Drag across the wall to peel it back. </span>The parts you never see are the parts we supervise most.
@@ -179,7 +179,7 @@ export default function Home() {
         {/* 7. Handover */}
         <section data-story id="contact" tabIndex={-1} aria-labelledby="contact-title" className="outline-none live:h-[220vh]">
           <div className={stick}>
-            <div className={pane}>
+            <div data-text className={pane}>
               <h2 id="contact-title" className="type-title">Your keys, at handover.</h2>
               <DoorForm />
               <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-medium max-md:hidden">

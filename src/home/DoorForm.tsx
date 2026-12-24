@@ -108,7 +108,7 @@ export default function DoorForm() {
         <h3 ref={welcome} tabIndex={-1} className="break-words text-[30px] leading-[1.1] text-walnut outline-none md:text-[42px]">
           Welcome&nbsp;home, <span className="inline-block max-w-full">{values.name.trim().split(/\s+/)[0]}.</span>
         </h3>
-        <p className="mt-3 text-[17px] text-soft md:text-[19px]">Your details are with us. We usually call back within 24 hours.</p>
+        <p className="mt-3 text-[17px] text-ink/90 md:text-[19px]">Your details are with us. We usually call back within 24 hours.</p>
       </div>
     );
 
@@ -156,7 +156,7 @@ export default function DoorForm() {
       aria-label="Tell us about your home"
       className="mt-6 max-w-[440px] max-md:mt-3"
     >
-      <p className="mb-5 text-[17px] leading-[1.5] text-soft max-md:mb-4 md:text-[19px]">
+      <p className="mb-5 text-[17px] leading-[1.5] text-ink/90 max-md:mb-4 md:text-[19px]">
         {step === 0 ? "Put your name on the door, and we will call you about your home." : "Anything we should know before we call?"}
       </p>
       {plate}

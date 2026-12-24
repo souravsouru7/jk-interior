@@ -81,7 +81,8 @@ export default function Stage() {
             <Scene onReady={onReady} onFail={onFail} />
           </Catch>
         )}
-        <div className="scrim" data-scrim />
+        <div className="scrim" />
+        <div className="haze" data-haze />
       </div>
       {live && <StoryDriver />}
     </>
